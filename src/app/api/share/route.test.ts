@@ -74,7 +74,7 @@ describe("GET /api/share", () => {
       id: "owner/repo",
       full_name: "owner/repo",
     } as never);
-    vi.mocked(getCommitsByRepo).mockResolvedValue({ commits, total: 1 });
+    vi.mocked(getCommitsByRepo).mockResolvedValue({ commits, total: 1 } as never);
 
     const res = await GET(makeRequest({ repo: "owner/repo", from: "2025-01-01", to: "2025-01-31" }));
     expect(res.status).toBe(200);
