@@ -43,7 +43,7 @@ export async function initializeSchema(client: Client): Promise<void> {
 
   // Migration: add last_fetched_from/to for existing repos (ignore if columns exist)
   const info = await client.execute("PRAGMA table_info(repos)");
-  const columns = (info.rows as { name: string }[]).map((r) => r.name);
+  const columns = info.rows.map((r) => String(r.name));
   if (!columns.includes("last_fetched_from")) {
     await client.execute("ALTER TABLE repos ADD COLUMN last_fetched_from TEXT");
   }
