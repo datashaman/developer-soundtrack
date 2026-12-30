@@ -1,42 +1,53 @@
 # Developer Soundtrack
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Turns a GitHub repository's commit history into music. Play back a date range, or listen live as commits are pushed.
 
-## Getting Started
+## How commits become sound
 
-Transform your GitHub commits into generative music. Listen live as you push.
+The same commit always produces the same notes.
 
-First, run the development server:
+| Commit | Music |
+|---|---|
+| Lines added | Pitch and length |
+| Files changed | Volume and octave |
+| Main language | Instrument |
+| CI status | Scale: major for passing, minor for failing, dorian otherwise |
+| Author | Stereo position, rhythm and colour |
+| Late at night | More reverb |
+| Merge commit | Echo |
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+## Features
+
+- Play any repository you can access on GitHub
+- Live mode, through a GitHub webhook
+- Links to share a soundtrack
+- WAV export, made in the browser
+
+## Setup
+
+Requires Node.js 24 and pnpm.
+
+```sh
+pnpm install
+cp .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Setting | Needed for |
+|---|---|
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET` | Signing in with GitHub |
+| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | The database. The default is a local file. |
+| `PUSHER_*`, `NEXT_PUBLIC_PUSHER_*` | Live mode |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Development
 
-## Learn More
+```sh
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm build
+```
 
-Each commit is mapped to an instrument and note based on the files you changed.
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js, Tone.js, D3 and Turso.
